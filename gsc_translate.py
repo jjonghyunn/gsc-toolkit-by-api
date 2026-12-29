@@ -1,5 +1,6 @@
 # gsc_translate.py
 # 2026-12-29  Jonghyun Park w/ Claude
+# v1.1 (2026-12-29): 제품명을 새로 추가하면 그 이름이 틀리게 번역된 예전 캐시를 버리고 다시 번역
 """gsc_extract.py 결과의 Query 를 영어로 번역해 Query Trans 를 채운다.
 
 순서: 제품명, SKU 를 떼어냄 -> 남은 말로 언어 감지 -> 영어거나 제품명뿐이면 번역 안 함 -> 나머지만 번역 -> 제품명이 남아 있는지 검사
@@ -234,7 +235,11 @@ def main() -> int:
             cache = {(r["lang"], r["text"]): (r["english"], r["method"]) for r in csv.DictReader(f)}
     todo: dict[str, dict[str, list[str]]] = defaultdict(dict)
     for lang, text, found in plan.values():
-        if lang not in ("en", "product") and (lang, text) not in cache:
+        if lang in ("en", "product"):
+            continue
+        old = cache.get((lang, text))
+        if not old or (old[1] == "translated" and not kept(found, old[0])):   # 제품명을 새로 추가했으면 예전 번역을 버림
+            cache.pop((lang, text), None)
             todo[lang][text] = found
     langs = Counter(p[0] for p in plan.values())
     n_todo = sum(map(len, todo.values()))

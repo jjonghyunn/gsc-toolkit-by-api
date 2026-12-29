@@ -1,5 +1,6 @@
 # gsc_extract.py
 # 2026-12-29  Jonghyun Park w/ Claude
+# v1.1 (2026-12-29): 토큰 경로를 환경변수(GSC_TOKEN_JSON)로도 지정
 """sites_input.csv 에서 run=O 인 site 를 동시에 추출해 site 별 CSV, union CSV, 요약 CSV 로 저장한다. (읽기 전용)
 
   python gsc_extract.py --list                                   # 접근 가능한 site 목록
@@ -9,6 +10,7 @@
 """
 import argparse
 import csv
+import os
 import re
 import sys
 import threading
@@ -25,7 +27,7 @@ from requests.exceptions import RequestException
 
 # ════ 사용자가 바꿔야 하는 부분 ════
 # ─── 인증 ───  gsc_login.py 가 만든 토큰 json
-TOKEN_JSON_PATH = r"C:\path\to\your\gsc_token.json"
+TOKEN_JSON_PATH = os.environ.get("GSC_TOKEN_JSON", r"C:\path\to\your\gsc_token.json")
 
 # ─── 입력 / 출력 ───
 SITES_CSV = Path(__file__).resolve().parent / "sites_input.csv"

@@ -1,7 +1,36 @@
 # gsc-toolkit-by-api  
 <sub>2026-12-29  Jonghyun Park w/ Claude</sub>  
 
-Google Search Console API 로 여러 site 의 검색 실적을 동시에 추출하고, 로컬어 검색어를 언어 감지 후 영어로 번역하는 파이썬 도구.
+![결과 화면](docs/results.png)
+
+구글 검색에서 내 사이트가 **어떤 검색어로** 노출되고 클릭됐는지 여러 사이트를 한 번에 모으고, 외국어 검색어는 영어로 번역합니다. 코드를 몰라도 브라우저 화면에서 쓸 수 있습니다. (화면의 데이터는 가상입니다)
+
+## 바로 시작하기
+
+1. [Python](https://www.python.org/downloads/) 3.10 이상을 설치합니다. 윈도우는 설치 첫 화면에서 **Add python.exe to PATH** 를 체크하세요.
+2. 이 페이지 위쪽의 **Code → Download ZIP** 으로 받아 압축을 풉니다.
+3. **`run_web.bat`** 을 더블클릭합니다 (맥은 `run_web.command`). 처음에는 필요한 것을 설치하느라 몇 분 걸립니다. 맥에서 열 수 없다고 나오면 파일을 오른쪽 클릭한 뒤 **열기** 를 누르세요.
+4. 브라우저가 열리면 **예시로 둘러보기** 를 눌러 보세요. 로그인 없이 바로 볼 수 있습니다.
+
+내 사이트를 연결할 때는 화면의 **시작하기** 를 순서대로 따라 하면 됩니다. 구글 로그인은 처음 한 번이고, 조회 권한만 씁니다.
+
+![시작하기 화면](docs/start.png)
+
+| 화면 | 하는 일 |
+|---|---|
+| 시작하기 | 예시 보기, 구글 연결 |
+| 추출 | 사이트에 체크하고 기간을 골라 가져오기 |
+| 번역 | 영어와 제품명은 두고 나머지만 영어로 |
+| 결과 보기 | 검색, 사이트별 보기, CSV 내려받기 |
+| 제품명 관리 | 번역하지 않을 이름 목록 |
+
+화면은 내 컴퓨터에서만 열립니다. 올린 열쇠 파일과 로그인 정보는 사용자 폴더의 `.gsc-toolkit` 에만 저장됩니다.
+
+---
+
+아래는 명령줄로 쓰는 방법입니다.
+
+## 특징
 
 - **여러 site 동시 추출**: 25,000행씩 빈 결과가 나올 때까지 이어받고, site 하나가 실패해도 나머지는 계속
 - **필요한 것만 번역**: 영어거나 제품명뿐인 검색어는 번역하지 않음
@@ -11,6 +40,10 @@ Google Search Console API 로 여러 site 의 검색 실적을 동시에 추출�
 
 ```
 .
+├── run_web.bat / .command / .py   # 웹 화면 실행 (윈도우 / 맥 / 공통)
+├── webapp/app.py         # 웹 화면
+├── examples/             # 가상 예시 결과
+├── spec/webapp_spec.py   # 웹 화면 점검
 ├── gsc_login.py          # 구글 로그인 (조회 전용 토큰 생성)
 ├── gsc_extract.py        # 여러 site 동시 추출
 ├── gsc_translate.py      # 언어 감지 후 영어 번역
@@ -19,11 +52,11 @@ Google Search Console API 로 여러 site 의 검색 실적을 동시에 추출�
 └── requirements.txt
 ```
 
-## 준비
+## 준비 (명령줄)
 
 1. Google Cloud 프로젝트에서 **Google Search Console API** 를 사용 설정한다.
 2. OAuth 클라이언트 ID 를 **데스크톱 앱** 으로 만들고 json 을 받는다. 동의 화면이 테스트 상태면 로그인할 계정을 테스트 사용자로 등록한다 (이 상태의 토큰은 7일 뒤 만료).
-3. 스크립트 상단의 `CLIENT_JSON_PATH`, `TOKEN_JSON_PATH` 를 자기 경로로 바꾼다.
+3. 스크립트 상단의 `CLIENT_JSON_PATH`, `TOKEN_JSON_PATH` 를 자기 경로로 바꾸거나, 환경변수 `GSC_CLIENT_JSON`, `GSC_TOKEN_JSON` 으로 지정한다.
 4. 설치하고 로그인한다.
 
 ```bash
@@ -78,7 +111,7 @@ python gsc_translate.py --top 3000
 | `failed` | 번역 못 함 (빈칸). 다시 실행하면 이어서 번역 |
 | `skipped` | `--top` 밖이라 대상 아님 |
 
-`protected_terms.csv` 의 `english` 를 비우면 그대로 두고, 적으면 그 이름으로 바꾼다. 번역한 검색어는 `translate_cache.csv` 에 남아 다시 보내지 않는다.
+`protected_terms.csv` 의 `english` 를 비우면 그대로 두고, 적으면 그 이름으로 바꾼다. 번역한 검색어는 `translate_cache.csv` 에 남아 다시 보내지 않는다. 단, 새로 추가한 이름이 틀리게 번역돼 있던 검색어는 다시 번역한다.
 
 ## 주의
 

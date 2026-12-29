@@ -1,0 +1,38 @@
+﻿Date,Query,Clicks,Impressions,CTR,Position,Site,Month,Query Trans,division,division_local_lang,page,country,device,searchAppearance,start_date,end_date,lang,translate_method
+2026-01-01,acme,2693,36648,0.07348286400349269,2.73,KR,2026-01,acme,,,,,,,2026-01-01,2026-01-07,product,product_only
+2026-01-01,acme photocam mini,624,1556,0.40102827763496146,3.31,KR,2026-01,acme photocam mini,,,,,,,2026-01-01,2026-01-07,product,product_only
+2026-01-01,포토캠 배터리 교체 비용,3876,15072,0.2571656050955414,1.25,KR,2026-01,photocam battery replacement cost,,,,,,,2026-01-01,2026-01-07,ko,translated
+2026-01-01,에크미 사운드바 연결,3447,19914,0.17309430551370894,3.34,KR,2026-01,acme soundbar connection,,,,,,,2026-01-01,2026-01-07,ko,translated
+2026-01-01,중고 포토캠 가격,2576,15340,0.16792698826597133,4.18,KR,2026-01,used photocam price,,,,,,,2026-01-01,2026-01-07,ko,translated
+2026-01-01,에크미 포토캠 케이스,1667,9748,0.17100943783340172,4.26,KR,2026-01,acme photocam case,,,,,,,2026-01-01,2026-01-07,ko,translated
+2026-01-01,에크미 고객센터,1056,3918,0.26952526799387444,3.56,KR,2026-01,acme customer service,,,,,,,2026-01-01,2026-01-07,ko,translated
+2026-01-01,에크미 보증기간 조회,1040,7035,0.1478322672352523,3.3,KR,2026-01,acme warranty check,,,,,,,2026-01-01,2026-01-07,ko,translated
+2026-01-01,에크미 매장,622,4639,0.13408062082345332,3.72,KR,2026-01,acme store,,,,,,,2026-01-01,2026-01-07,ko,translated
+2026-01-01,acme,1747,5254,0.3325085649029311,1.61,FR,2026-01,acme,,,,,,,2026-01-01,2026-01-07,product,product_only
+2026-01-01,acme service client,5541,15569,0.3558995439655726,2.14,FR,2026-01,acme customer service,,,,,,,2026-01-01,2026-01-07,fr,translated
+2026-01-01,comment réinitialiser acme soundbar,3036,10095,0.30074294205052005,1.09,FR,2026-01,how to reset acme soundbar,,,,,,,2026-01-01,2026-01-07,fr,translated
+2026-01-01,acme magasin paris,2780,8261,0.3365210022999637,1.52,FR,2026-01,acme store paris,,,,,,,2026-01-01,2026-01-07,fr,translated
+2026-01-01,acme photocam mini,334,1079,0.30954587581093607,3.38,FR,2026-01,acme photocam mini,,,,,,,2026-01-01,2026-01-07,product,product_only
+2026-01-01,coque acme photocam,1610,5152,0.3125,3.59,FR,2026-01,acme photocam case,,,,,,,2026-01-01,2026-01-07,fr,translated
+2026-01-01,prix acme a12 pro,1509,12524,0.12048866176940275,1.47,FR,2026-01,acme a12 pro price,,,,,,,2026-01-01,2026-01-07,fr,translated
+2026-01-01,acme remise étudiant,688,3429,0.2006415864683581,4.49,FR,2026-01,acme student discount,,,,,,,2026-01-01,2026-01-07,fr,translated
+2026-01-01,acme,1860,8879,0.20948304989300598,2.44,DE,2026-01,acme,,,,,,,2026-01-01,2026-01-07,product,product_only
+2026-01-01,acme garantie prüfen,4426,45502,0.0972704496505648,3.54,DE,2026-01,check acme warranty,,,,,,,2026-01-01,2026-01-07,de,translated
+2026-01-01,acme soundbar mit fernseher verbinden,4164,11992,0.347231487658439,2.57,DE,2026-01,connect acme soundbar to tv,,,,,,,2026-01-01,2026-01-07,de,translated
+2026-01-01,acme ersatzteile,3416,18728,0.18240068346860316,1.21,DE,2026-01,acme spare parts,,,,,,,2026-01-01,2026-01-07,de,translated
+2026-01-01,acme photocam mini,474,1743,0.2719449225473322,2.05,DE,2026-01,acme photocam mini,,,,,,,2026-01-01,2026-01-07,product,product_only
+2026-01-01,acme a12 pro preis,2884,34234,0.08424373429923468,1.84,DE,2026-01,acme a12 pro price,,,,,,,2026-01-01,2026-01-07,de,translated
+2026-01-01,acme kundendienst,1700,4428,0.3839205058717254,4.12,DE,2026-01,acme customer service,,,,,,,2026-01-01,2026-01-07,de,translated
+2026-01-01,acme photocam hülle,882,3124,0.28233034571062743,3.7,DE,2026-01,acme photocam case,,,,,,,2026-01-01,2026-01-07,de,translated
+2026-01-01,acme,1926,6853,0.2810447978987305,1.59,ES,2026-01,acme,,,,,,,2026-01-01,2026-01-07,product,product_only
+2026-01-01,acme photocam mini,302,1289,0.2342901474010861,1.34,ES,2026-01,acme photocam mini,,,,,,,2026-01-01,2026-01-07,product,product_only
+2026-01-01,tienda acme madrid,1177,6129,0.19203785283080438,1.67,ES,2026-01,acme store madrid,,,,,,,2026-01-01,2026-01-07,es,translated
+2026-01-01,acme soundbar precio,880,2371,0.37115141290594683,3.78,ES,2026-01,acme soundbar price,,,,,,,2026-01-01,2026-01-07,es,translated
+2026-01-01,acme atención al cliente,816,11704,0.06971975393028025,3.11,ES,2026-01,acme customer service,,,,,,,2026-01-01,2026-01-07,es,translated
+2026-01-01,acme descuento estudiantes,475,1887,0.25172231054583993,4.12,ES,2026-01,acme student discount,,,,,,,2026-01-01,2026-01-07,es,translated
+2026-01-01,funda acme photocam mini,422,1687,0.25014819205690575,1.59,ES,2026-01,acme photocam mini case,,,,,,,2026-01-01,2026-01-07,es,translated
+2026-01-01,acme,3371,9188,0.36689159773617763,4.22,UK,2026-01,acme,,,,,,,2026-01-01,2026-01-07,product,product_only
+2026-01-01,how to reset acme soundbar,2290,6316,0.36257124762507914,2.92,UK,2026-01,how to reset acme soundbar,,,,,,,2026-01-01,2026-01-07,en,english
+2026-01-01,acme student discount,717,5148,0.13927738927738928,1.91,UK,2026-01,acme student discount,,,,,,,2026-01-01,2026-01-07,en,english
+2026-01-01,acme photocam mini,310,1935,0.16020671834625322,2.04,UK,2026-01,acme photocam mini,,,,,,,2026-01-01,2026-01-07,product,product_only
+2026-01-01,acme customer service,454,3401,0.13349014995589534,3.5,UK,2026-01,acme customer service,,,,,,,2026-01-01,2026-01-07,en,english
