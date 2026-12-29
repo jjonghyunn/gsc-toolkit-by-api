@@ -9,6 +9,7 @@ import importlib.util
 import os
 import subprocess
 import sys
+from importlib.metadata import version
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -16,12 +17,13 @@ VENV = Path(os.environ.get("GSC_WEB_VENV", Path.home() / ".gsc-toolkit" / "venv"
 REQUIREMENTS = [HERE / "requirements.txt", HERE / "webapp" / "requirements.txt"]
 URL = "http://localhost:8512"
 MODULES = ("streamlit", "pandas", "requests", "google.auth", "google_auth_oauthlib", "lingua")
-CHECK = "import " + ", ".join(MODULES)
+MIN_STREAMLIT = (1, 52)   # 테마 유지, 화면 톤에 필요
+CHECK = "import " + ", ".join(MODULES) + f"; assert tuple(map(int, streamlit.__version__.split('.')[:2])) >= {MIN_STREAMLIT}"
 
 
 def installed_here() -> bool:
     try:
-        return all(importlib.util.find_spec(name) for name in MODULES)
+        return all(importlib.util.find_spec(name) for name in MODULES) and tuple(map(int, version("streamlit").split(".")[:2])) >= MIN_STREAMLIT
     except ModuleNotFoundError:
         return False
 

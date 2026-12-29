@@ -5,6 +5,7 @@
 임시 폴더의 사본에서 실행한다. 실제 입력 파일과 토큰을 건드리지 않고, 구글에 요청을 보내지 않는다.
 """
 import csv
+import json
 import os
 import shutil
 import sys
@@ -12,6 +13,7 @@ import tempfile
 from pathlib import Path
 
 from streamlit.testing.v1 import AppTest
+from streamlit.util import calc_hash
 
 SOURCE = Path(__file__).resolve().parent.parent
 ROOT = Path(tempfile.mkdtemp()) / "gsc"
@@ -24,9 +26,13 @@ UNION = ROOT / "output" / "_union_gsc_260101_000000.csv"
 UNION.write_text("Date,Query,Clicks,Impressions,CTR,Position,Site,Month,Query Trans\n2026-01-01,포토캠 가격,5,10,0.5,1,KR,2026-01,\n2026-01-02,포토캠 가격,5,30,0.1,3,KR,2026-01,\n2026-01-01,acme,7,10,0.7,1,FR,2026-01,\n", encoding="utf-8-sig")
 
 
+URLS = {"Home": "", "사용 설명": "guide", "추출": "extract", "번역": "translate", "결과 보기": "results", "제품명 관리": "terms"}
+
+
 def open_page(name: str) -> AppTest:
-    at = AppTest.from_file(str(APP), default_timeout=60).run()
-    at.sidebar.radio[0].set_value(name).run()
+    at = AppTest.from_file(str(APP), default_timeout=60)
+    at._page_hash = calc_hash(URLS[name])   # AppTest.switch_page 는 함수로 만든 화면을 열지 못한다
+    at.run()
     assert not at.exception, at.exception
     return at
 
@@ -36,13 +42,13 @@ def button(at, key):
 
 
 def spec_pages_open_without_login():
-    for name in ("시작하기", "추출", "번역", "결과 보기", "제품명 관리"):
+    for name in URLS:
         assert open_page(name).title[0].value == name
 
 
 def spec_first_visit_starts_at_guide_and_example_button_works():
     at = AppTest.from_file(str(APP), default_timeout=60).run()
-    assert at.title[0].value == "시작하기" and button(at, "login").disabled
+    assert at.title[0].value == "Home" and button(at, "login").disabled
     button(at, "예시로 둘러보기").click().run()
     assert not at.exception and at.title[0].value == "결과 보기"
 
@@ -84,6 +90,28 @@ def spec_stale_cache_dropped_when_term_added():
     assert g.main() == 0 and not sent
     with UNION.with_name(UNION.stem + "_translated.csv").open(encoding="utf-8-sig") as f:
         assert next(csv.DictReader(f))["Query Trans"] == "photocam price"
+
+
+def spec_tone_applied_saved_and_restored():
+    at = open_page("추출")
+    assert at.sidebar.radio[0].value == "시스템" and not any("#3A3F47" in m.value for m in at.markdown)
+    at.sidebar.radio[0].set_value("그레이").run()
+    assert not at.exception and any("#3A3F47" in m.value for m in at.markdown)
+    saved = ROOT / "webapp" / "local_settings.json"
+    assert json.loads(saved.read_text(encoding="utf-8")) == {"tone": "그레이"}
+    assert open_page("Home").sidebar.radio[0].value == "그레이"
+    saved.unlink()
+
+
+def spec_home_shows_status_when_logged_in():
+    token = ROOT / "home" / "gsc_token.json"
+    token.parent.mkdir(exist_ok=True)
+    token.write_text("{}")
+    try:
+        at = open_page("Home")
+        assert any("연결됨" in m.value for m in at.markdown) and any("추출할 사이트" in m.value for m in at.markdown)
+    finally:
+        token.unlink()
 
 
 def spec_merge_sites():
