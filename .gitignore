@@ -1,0 +1,17 @@
+# 인증 파일 (절대 커밋 금지)
+*token*.json
+*client_secret*.json
+*credentials*.json
+
+# 실행 결과
+output/
+translate_cache.csv
+
+# 업로드 제외
+WORKLOG.md
+old/
+
+__pycache__/
+*.pyc
+.venv/
+desktop.ini

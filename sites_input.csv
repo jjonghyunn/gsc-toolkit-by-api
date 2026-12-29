@@ -1,0 +1,5 @@
+﻿site_code,site_url,run,start_date,end_date,dimensions,filters
+fr,https://www.example.com/fr/,O,,,,
+de,https://www.example.com/de/,O,,,query|device,device equals MOBILE
+kr,sc-domain:example.kr,O,2026-01-01,2026-01-31,,
+uk,https://www.example.com/uk/,X,,,,
